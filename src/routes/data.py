@@ -27,7 +27,7 @@ async def upload_data(project_id: str, file: UploadFile, app_settings: Settings 
         )
 
     project_dir_path = project_controller.project_path(project_id)
-    file_path = data_controller.generate_unique_filename(
+    file_path, file_id = data_controller.generate_unique_filepath(
         original_filename=file.filename, project_id=project_id)
 
     try:
@@ -44,5 +44,6 @@ async def upload_data(project_id: str, file: UploadFile, app_settings: Settings 
 
     return JSONResponse(
 
-        content={"message": ResponseSignal.FILE_UPLOAD_SUCCESS.value}
+        content={"message": ResponseSignal.FILE_UPLOAD_SUCCESS.value,
+                 "file_id": file_id}
     )

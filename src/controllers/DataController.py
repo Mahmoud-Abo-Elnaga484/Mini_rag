@@ -20,21 +20,23 @@ class DataController(BaseController):
 
         return True, ResponseSignal.FILE_VALIDATION_SUCCESS.value
 
-
-    def generate_unique_filename(self, original_filename: str , project_id: str) -> str:
+    def generate_unique_filepath(self, original_filename: str, project_id: str) -> str:
         random_key = self.generate_random_string()
 
-        project_path = ProjectController().project_path(project_id = project_id)
+        project_path = ProjectController().project_path(project_id=project_id)
 
-        cleaned_filename = self.clean_filename(original_filename=original_filename)
+        cleaned_filename = self.clean_filename(
+            original_filename=original_filename)
 
-        new_file_path = os.path.join(project_path, random_key + "_" + cleaned_filename)
+        new_file_path = os.path.join(
+            project_path, random_key + "_" + cleaned_filename)
 
         while os.path.exists(new_file_path):
             random_key = self.generate_random_string()
-            new_file_path = os.path.join(project_path, random_key + "_" + cleaned_filename)
+            new_file_path = os.path.join(
+                project_path, random_key + "_" + cleaned_filename)
 
-        return new_file_path
+        return new_file_path, random_key + "_" + cleaned_filename
 
     def clean_filename(self, original_filename: str) -> str:
         # Remove any unwanted characters from the filename
